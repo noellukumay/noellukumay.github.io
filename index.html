@@ -3,27 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Noel James Lukumay | Software Developer & Technical Builder</title>
+  <title>Noel James Lukumay | Software Developer &amp; Founder of SALSEN</title>
+  <meta name="description" content="Official portfolio of Noel James Lukumay, technical student in Tanzania and founder of SALSEN—an independent software development initiative.">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { background: #0b1120; color: #f1f5f9; line-height: 1.6; padding: 24px; }
-    .container { max-width: 760px; margin: 0 auto; }
-    header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #1e293b; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; letter-spacing: 1px; color: #38bdf8; }
-    .hero { padding: 40px 0 32px; }
-    .hero h1 { font-size: 2.1rem; color: #ffffff; margin-bottom: 10px; }
-    .hero p { color: #94a3b8; font-size: 1.05rem; max-width: 620px; }
+    body { background: #0b1120; color: #f1f5f9; line-height: 1.65; padding: 24px; }
+    .container { max-width: 780px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid #1e293b; }
+    .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.05rem; letter-spacing: 1px; color: #38bdf8; }
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      background: #0d1526;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .hero { padding: 38px 0 28px; }
+    .hero h1 { font-size: 2.15rem; color: #ffffff; margin-bottom: 10px; }
+    .hero p { color: #94a3b8; font-size: 1.05rem; max-width: 640px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .tag { background: #1e293b; color: #38bdf8; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; border: 1px solid #334155; }
-    h2 { font-size: 1.3rem; margin: 28px 0 14px; color: #e2e8f0; }
-    .project-card {
+    h2 { font-size: 1.3rem; margin: 34px 0 14px; color: #e2e8f0; border-left: 4px solid #38bdf8; padding-left: 10px; }
+    .card {
       background: #131c31;
       border: 1px solid #1e293b;
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
+      transition: border-color 0.2s;
     }
-    .project-card h3 { color: #38bdf8; margin-bottom: 6px; }
-    .project-card p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 14px; }
+    .card:hover { border-color: #38bdf8; }
+    .card p { color: #cbd5e1; font-size: 0.96rem; margin-bottom: 12px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card h3 { color: #38bdf8; margin-bottom: 8px; }
     .btn {
       display: inline-block;
       background: #0284c7;
@@ -34,8 +49,36 @@
       font-size: 0.9rem;
       font-weight: 600;
       margin-right: 10px;
+      margin-top: 6px;
     }
+    .btn:hover { background: #0369a1; }
     .btn-outline { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+    .btn-outline:hover { border-color: #38bdf8; color: #fff; }
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .logo-card {
+      background: #131c31;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .logo-preview {
+      height: 140px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .bg-dark-cyan { background: #0d1526; border: 1px solid #1e293b; }
+    .bg-light-royal { background: #ffffff; }
+    .bg-navy-white { background: #0a192f; border: 1px solid #1e293b; }
+    .logo-card h4 { color: #f1f5f9; font-size: 0.95rem; margin-bottom: 4px; }
+    .logo-card span { color: #94a3b8; font-size: 0.82rem; display: block; }
     footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b; color: #64748b; font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     a { color: #38bdf8; text-decoration: none; }
   </style>
@@ -44,37 +87,84 @@
   <div class="container">
     <header>
       <div class="brand">
-        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
-          <rect width="40" height="40" rx="10" fill="#0284c7"/>
-          <path d="M11 28V12L21 28V12" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M26 12V28H32" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>SALSEN • NOEL LUKUMAY</span>
+        <div class="logo-box">
+          <svg width="32" height="32" viewBox="0 0 100 84" fill="none" xmlns="http://w3.org">
+            <polygon points="4,80 38,14 52,14 70,46 84,14 96,14 68,66 56,66 43,43 21,80" fill="#29b6f6"/>
+            <polygon points="56,14 76,14 66,33" fill="#29b6f6"/>
+            <polygon points="44,50 53,66 78,66 86,80 35,80 28,68" fill="#29b6f6"/>
+          </svg>
+        </div>
+        <span>SALSEN &bull; NOEL LUKUMAY</span>
       </div>
       <a href="mailto:noeljameslukumay@gmail.com">Contact</a>
     </header>
 
     <section class="hero">
       <h1>Noel James Lukumay</h1>
-      <p>Technical student in Tanzania and founder of <strong>SALSEN</strong>—an independent student software initiative building practical, community-focused tools with C++ and modern web technologies.</p>
+      <p>Technical engineering student in Tanzania and founder of <strong>SALSEN</strong>—building practical, community-focused software tools through C++ logic and modern web development.</p>
       <div class="tags">
-        <span class="tag">C++ Logic</span>
+        <span class="tag">Founder of SALSEN</span>
+        <span class="tag">C++ Programming</span>
         <span class="tag">HTML / CSS / JavaScript</span>
-        <span class="tag">Technical Engineering</span>
-        <span class="tag">Problem Solver</span>
+        <span class="tag">Technical Student</span>
       </div>
     </section>
 
+    <h2>About Me &amp; SALSEN</h2>
+    <div class="card">
+      <p>I am <strong>Noel James Lukumay</strong>, a technical secondary student in Tanzania combining hands-on structural discipline with self-taught software engineering.</p>
+      <p>I am the founder of <strong>SALSEN</strong>, an independent software development initiative I created to design and ship useful digital tools that solve real everyday problems in my community—starting with educational and career guidance apps for students across Tanzania.</p>
+    </div>
+
     <h2>Featured Projects</h2>
-    <div class="project-card">
+    <div class="card">
       <h3>NECTA &amp; Career Path Advisor</h3>
-      <p>A lightweight web application built for Tanzanian secondary school students to calculate CSEE divisions, analyze subject points, and discover A-Level, vocational, and international scholarship pathways.</p>
+      <p>A lightweight web application built under <strong>SALSEN</strong> for Tanzanian secondary school students to calculate CSEE divisions, analyze subject points, and discover A-Level, vocational, and international scholarship pathways.</p>
       <a class="btn" href="https://github.io" target="_blank">Launch Live App</a>
       <a class="btn btn-outline" href="https://github.com" target="_blank">View Source Code</a>
     </div>
 
+    <h2>Brand Identity &amp; Logo Templates</h2>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <div class="logo-preview bg-dark-cyan">
+          <svg width="84" height="70" viewBox="0 0 100 84" fill="none" xmlns="http://w3.org">
+            <polygon points="4,80 38,14 52,14 70,46 84,14 96,14 68,66 56,66 43,43 21,80" fill="#29b6f6"/>
+            <polygon points="56,14 76,14 66,33" fill="#29b6f6"/>
+            <polygon points="44,50 53,66 78,66 86,80 35,80 28,68" fill="#29b6f6"/>
+          </svg>
+        </div>
+        <h4>Primary Dark Edition</h4>
+        <span>Cyan on Dark Slate &bull; Web &amp; Avatars</span>
+      </div>
+
+      <div class="logo-card">
+        <div class="logo-preview bg-light-royal">
+          <svg width="84" height="70" viewBox="0 0 100 84" fill="none" xmlns="http://w3.org">
+            <polygon points="4,80 38,14 52,14 70,46 84,14 96,14 68,66 56,66 43,43 21,80" fill="#1d4ed8"/>
+            <polygon points="56,14 76,14 66,33" fill="#1d4ed8"/>
+            <polygon points="44,50 53,66 78,66 86,80 35,80 28,68" fill="#1d4ed8"/>
+          </svg>
+        </div>
+        <h4>Light Document Edition</h4>
+        <span>Royal Blue on White &bull; Print &amp; Docs</span>
+      </div>
+
+      <div class="logo-card">
+        <div class="logo-preview bg-navy-white">
+          <svg width="84" height="70" viewBox="0 0 100 84" fill="none" xmlns="http://w3.org">
+            <polygon points="4,80 38,14 52,14 70,46 84,14 96,14 68,66 56,66 43,43 21,80" fill="#ffffff"/>
+            <polygon points="56,14 76,14 66,33" fill="#ffffff"/>
+            <polygon points="44,50 53,66 78,66 86,80 35,80 28,68" fill="#ffffff"/>
+          </svg>
+        </div>
+        <h4>Monochrome Navy Edition</h4>
+        <span>Pure White on Deep Navy &bull; Badges</span>
+      </div>
+    </div>
+
     <footer>
-      <span>© 2026 Noel James Lukumay • SALSEN</span>
+      <span>&copy; 2026 Noel James Lukumay &bull; Founder of SALSEN</span>
       <span>Email: <a href="mailto:noeljameslukumay@gmail.com">noeljameslukumay@gmail.com</a></span>
     </footer>
   </div>
